@@ -13,8 +13,8 @@ docker compose up -d
 
 | Компонент | Порт | Описание |
 |-----------|------|----------|
-| Мастер | 5432 | Точка входа для клиентов |
-| Сегменты 0–9 | 40000–40009 | Internal, не экспортируются |
+| Мастер | 5433 | Точка входа для клиентов |
+| Сегменты 0–9 | 50000–50009 | Internal, не экспортируются |
 
 **Кластер:** 1 мастер + 10 primary-сегментов (зеркал нет)
 **Версия:** Greenplum 6.25.3 / PostgreSQL 9.4.26
@@ -35,7 +35,7 @@ docker compose up -d
 | Параметр | Значение |
 |----------|----------|
 | **Host** | `localhost` |
-| **Port** | `5432` |
+| **Port** | `5433` |
 | **Database** | `testdb` |
 | **Username** | `gpadmin` |
 | **Password** | *(пустое)* |
@@ -107,7 +107,7 @@ docker compose down -v
 ```bash
 docker compose exec greenplum bash
 su - gpadmin
-psql -h localhost -p 5432 -U gpadmin testdb
+psql -h localhost -p 5433 -U gpadmin testdb
 ```
 
 ### Статус кластера

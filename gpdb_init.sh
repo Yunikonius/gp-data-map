@@ -32,7 +32,7 @@ cat /data/hostlist_singlenode
 
 echo ""
 echo "🟢 Инициализация кластера (gpinitsystem)..."
-echo "   10 сегментов, базовый порт: 40000, БД: testdb"
+echo "   10 сегментов, базовый порт: 50000, БД: testdb"
 echo ""
 
 su - gpadmin -c "

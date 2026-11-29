@@ -11,8 +11,8 @@ MACHINE_LIST_FILE=/data/hostlist_singlenode
 
 SEG_PREFIX=gpsne
 
-# Используем порт 40000 чтобы не конфликтовать с пре-инициализированными данными
-PORT_BASE=40000
+# Используем порт 50000 чтобы не конфликтовать с пре-инициализированными данными
+PORT_BASE=50000
 
 # 10 точек данных для 10 сегментов
 declare -a DATA_DIRECTORY=(/data/data1 /data/data2 /data/data3 /data/data4 /data/data5 /data/data6 /data/data7 /data/data8 /data/data9 /data/data10)
