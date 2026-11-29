@@ -40,11 +40,15 @@ su - gpadmin -c "
     gpinitsystem -c /data/gpinitsystem_config -h /data/hostlist_singlenode -a 2>&1
 " || true
 
+# Разрешаем подключения с Docker Desktop (192.168.65.0/24)
+sed -i "/^host.*172.18.0.2/a host     all         gpadmin         192.168.65.0/24       trust" /data/master/gpsne-1/pg_hba.conf
+su - gpadmin -c "psql -h localhost -p 5432 -U gpadmin -d testdb -c 'SELECT pg_reload_conf();' 2>/dev/null || true"
+
 echo ""
 echo "============================================"
-echo "  ✅ Greenplum запущен! Порт: 5432"
+echo "  ✅ Greenplum запущен! Порт: 5433"
 echo "============================================"
-echo "   psql -h localhost -p 5432 -U gpadmin testdb"
+echo "   psql -h localhost -p 5433 -U gpadmin testdb"
 echo ""
 
 # Ожидаем SIGTERM для graceful shutdown
