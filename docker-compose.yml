@@ -1,0 +1,29 @@
+# Greenplum 6 — 1 мастер + 10 сегментов
+# Платформа: Greenplum 6 / PostgreSQL 9.4.26
+# Образ: andruche/greenplum:6 → кастомная сборка с 10 сегментами
+
+services:
+  greenplum:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gp-cluster
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    volumes:
+      - gp-data:/data
+    environment:
+      TZ: Europe/Moscow
+    networks:
+      - gpnet
+    mem_limit: 32g
+    mem_reservation: 16g
+    shm_size: 4g
+
+networks:
+  gpnet:
+    driver: bridge
+
+volumes:
+  gp-data:

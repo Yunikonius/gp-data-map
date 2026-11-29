@@ -1,0 +1,32 @@
+# FILE NAME: gpinitsystem_config
+# Configuration for 10 primary segments on single node
+
+################################################
+# REQUIRED PARAMETERS
+################################################
+
+ARRAY_NAME="GPDB 10SEG"
+
+MACHINE_LIST_FILE=/data/hostlist_singlenode
+
+SEG_PREFIX=gpsne
+
+# Используем порт 40000 чтобы не конфликтовать с пре-инициализированными данными
+PORT_BASE=40000
+
+# 10 точек данных для 10 сегментов
+declare -a DATA_DIRECTORY=(/data/data1 /data/data2 /data/data3 /data/data4 /data/data5 /data/data6 /data/data7 /data/data8 /data/data9 /data/data10)
+
+MASTER_HOSTNAME=localhost
+
+MASTER_DIRECTORY=/data/master
+
+MASTER_PORT=5432
+
+TRUSTED_SHELL=ssh
+
+CHECK_POINT_SEGMENTS=8
+
+ENCODING=UNICODE
+
+DATABASE_NAME=testdb
